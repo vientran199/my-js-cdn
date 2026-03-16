@@ -20659,9 +20659,23 @@ var fg = /* @__PURE__ */ j.forwardRef((e, t) => {
 });
 fg.displayName = "MessageBarBody";
 //#endregion
+//#region src/lib/config.js
+var pg = g(), mg = "DemoRequests", hg = {
+	title: "Title",
+	requesterEmail: "RequesterEmail",
+	department: "Department",
+	dueDate: "DueDate",
+	details: "Details"
+}, gg = [
+	"HR",
+	"Finance",
+	"IT",
+	"Operations",
+	"Other"
+];
+//#endregion
 //#region node_modules/@pnp/core/util.js
-var pg = g();
-function mg(e, t, n) {
+function _g(e, t, n) {
 	let r = new Date(e.toString());
 	switch (t.toLowerCase()) {
 		case "year":
@@ -20694,56 +20708,56 @@ function mg(e, t, n) {
 	}
 	return r;
 }
-function hg(...e) {
-	return e.filter((e) => !bg(e)).map((e) => e.replace(/^[\\|/]/, "").replace(/[\\|/]$/, "")).join("/").replace(/\\/g, "/");
+function vg(...e) {
+	return e.filter((e) => !Cg(e)).map((e) => e.replace(/^[\\|/]/, "").replace(/[\\|/]$/, "")).join("/").replace(/\\/g, "/");
 }
-function gg() {
+function yg() {
 	let e = Date.now();
 	return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(t) {
 		let n = (e + Math.random() * 16) % 16 | 0;
 		return e = Math.floor(e / 16), (t === "x" ? n : n & 3 | 8).toString(16);
 	});
 }
-function _g(e) {
+function bg(e) {
 	return typeof e == "function";
 }
-function vg(e) {
+function xg(e) {
 	return Array.isArray(e);
 }
-function yg(e) {
+function Sg(e) {
 	return /^https?:\/\/|^\/\//i.test(e);
 }
-function bg(e) {
+function Cg(e) {
 	return e == null || e.length < 1;
 }
-function xg(e) {
+function wg(e) {
 	return e != null;
 }
-function Sg(e) {
+function Tg(e) {
 	return JSON.stringify(e);
 }
-function Cg(e, t) {
+function Eg(e, t) {
 	return Object.hasOwnProperty.call(e, t);
 }
-function wg(e) {
+function Dg(e) {
 	return new Promise((t) => {
 		setTimeout(t, e);
 	});
 }
 //#endregion
 //#region node_modules/@pnp/core/storage.js
-var Tg;
-function Eg() {
-	return Tg === void 0 && (Tg = new Og()), Tg;
+var Og;
+function kg() {
+	return Og === void 0 && (Og = new jg()), Og;
 }
-var Dg = class {
+var Ag = class {
 	constructor(e) {
 		this.store = e, this.enabled = this.test();
 	}
 	get(e) {
 		if (!this.enabled) return null;
 		let t = this.store.getItem(e);
-		if (!xg(t)) return null;
+		if (!wg(t)) return null;
 		let n = JSON.parse(t);
 		return new Date(n.expiration) <= /* @__PURE__ */ new Date() ? (this.delete(e), null) : n.value;
 	}
@@ -20772,13 +20786,13 @@ var Dg = class {
 		}
 	}
 	createPersistable(e, t) {
-		return t === void 0 && (t = mg(/* @__PURE__ */ new Date(), "minute", 5)), Sg({
+		return t === void 0 && (t = _g(/* @__PURE__ */ new Date(), "minute", 5)), Tg({
 			pnp: 1,
 			expiration: t,
 			value: e
 		});
 	}
-}, Og = class {
+}, jg = class {
 	constructor(e = /* @__PURE__ */ new Map()) {
 		this._store = e;
 	}
@@ -20800,43 +20814,43 @@ var Dg = class {
 	setItem(e, t) {
 		this._store.set(e, t);
 	}
-}, kg = class {
+}, Mg = class {
 	constructor(e = null, t = null) {
 		this._local = e, this._session = t;
 	}
 	get local() {
-		return this._local === null && (this._local = new Dg(typeof localStorage > "u" ? Eg() : localStorage)), this._local;
+		return this._local === null && (this._local = new Ag(typeof localStorage > "u" ? kg() : localStorage)), this._local;
 	}
 	get session() {
-		return this._session === null && (this._session = new Dg(typeof sessionStorage > "u" ? Eg() : sessionStorage)), this._session;
+		return this._session === null && (this._session = new Ag(typeof sessionStorage > "u" ? kg() : sessionStorage)), this._session;
 	}
 };
 //#endregion
 //#region node_modules/@pnp/core/moments.js
-function Ag() {
+function Ng() {
 	return function(e, ...t) {
 		let n = [...e];
 		for (let e = 0; e < n.length; e++) Reflect.apply(n[e], this, t);
 	};
 }
-function jg() {
+function Pg() {
 	return function(e, ...t) {
 		return [...e].reduce((e, t) => Reflect.apply(t, this, e), t);
 	};
 }
-function Mg() {
+function Fg() {
 	return async function(e, ...t) {
 		return [...e].reduce((e, t) => e.then((e) => Reflect.apply(t, this, e)), Promise.resolve(t));
 	};
 }
-function Ng() {
+function Ig() {
 	return async function(e, ...t) {
-		if (!vg(e) || e.length < 1) return;
+		if (!xg(e) || e.length < 1) return;
 		let n = e[0];
 		return Reflect.apply(n, this, t);
 	};
 }
-function Pg() {
+function Lg() {
 	return function(e, ...t) {
 		let n = [...e];
 		for (let e = 0; e < n.length; e++) Reflect.apply(n[e], this, t);
@@ -20845,7 +20859,7 @@ function Pg() {
 }
 //#endregion
 //#region node_modules/@pnp/core/timeline.js
-var Fg = Symbol.for("ObserverLifecycleFlags"), Ig = (e) => ((t) => !((t[Fg] || 0) & e)), Lg = class {
+var Rg = Symbol.for("ObserverLifecycleFlags"), zg = (e) => ((t) => !((t[Rg] || 0) & e)), Bg = class {
 	constructor(e, t = {}) {
 		this.moments = e, this.observers = t, this._onProxy = null, this._emitProxy = null, this._inheritingObservers = !0;
 	}
@@ -20854,10 +20868,10 @@ var Fg = Symbol.for("ObserverLifecycleFlags"), Ig = (e) => ((t) => !((t[Fg] || 0
 		return this;
 	}
 	get on() {
-		return this._onProxy === null && (this._onProxy = new Proxy(this, { get: (e, t) => Object.assign((n) => (e.cloneObserversOnChange(), Rg(e.observers, t, n, 1), e), {
+		return this._onProxy === null && (this._onProxy = new Proxy(this, { get: (e, t) => Object.assign((n) => (e.cloneObserversOnChange(), Vg(e.observers, t, n, 1), e), {
 			toArray: () => Reflect.has(e.observers, t) ? [...Reflect.get(e.observers, t)] : [],
-			replace: (n) => (e.cloneObserversOnChange(), Rg(e.observers, t, n, 3), e),
-			prepend: (n) => (e.cloneObserversOnChange(), Rg(e.observers, t, n, 2), e),
+			replace: (n) => (e.cloneObserversOnChange(), Vg(e.observers, t, n, 3), e),
+			prepend: (n) => (e.cloneObserversOnChange(), Vg(e.observers, t, n, 2), e),
 			clear: () => Reflect.has(e.observers, t) ? (e.cloneObserversOnChange(), e.observers[t].length = 0, !0) : !1
 		}) })), this._onProxy;
 	}
@@ -20865,20 +20879,20 @@ var Fg = Symbol.for("ObserverLifecycleFlags"), Ig = (e) => ((t) => !((t[Fg] || 0
 		this.emit.log(e, t);
 	}
 	error(e) {
-		xg(e) && this.emit.error(e);
+		wg(e) && this.emit.error(e);
 	}
 	get emit() {
 		return this._emitProxy === null && (this._emitProxy = new Proxy(this, { get: (e, t) => (...n) => {
 			let r = Reflect.has(e.observers, t) ? Reflect.get(e.observers, t) : [];
-			if ((!vg(r) || r.length < 1) && t === "error") throw Error(`Unhandled Exception: ${n[0]}`);
+			if ((!xg(r) || r.length < 1) && t === "error") throw Error(`Unhandled Exception: ${n[0]}`);
 			try {
-				let i = Reflect.has(e.moments, t) ? Reflect.get(e.moments, t) : t === "init" || t === "dispose" ? Pg() : Ag();
+				let i = Reflect.has(e.moments, t) ? Reflect.get(e.moments, t) : t === "init" || t === "dispose" ? Lg() : Ng();
 				return Reflect.apply(i, e, [r, ...n]);
 			} catch (e) {
 				if (t !== "error") this.error(e);
 				else throw e;
 			} finally {
-				r && r.length > 0 && Reflect.set(e.observers, t, r.filter(Ig(2)));
+				r && r.length > 0 && Reflect.set(e.observers, t, r.filter(zg(2)));
 			}
 		} })), this._emitProxy;
 	}
@@ -20895,11 +20909,11 @@ var Fg = Symbol.for("ObserverLifecycleFlags"), Ig = (e) => ((t) => !((t[Fg] || 0
 		}).catch(() => void 0), t;
 	}
 	cloneObserversOnChange() {
-		this._inheritingObservers && (this._inheritingObservers = !1, this.observers = zg(this.observers));
+		this._inheritingObservers && (this._inheritingObservers = !1, this.observers = Hg(this.observers));
 	}
 };
-function Rg(e, t, n, r) {
-	if (!_g(n)) throw Error("Observers must be functions.");
+function Vg(e, t, n, r) {
+	if (!bg(n)) throw Error("Observers must be functions.");
 	if (!Reflect.has(e, t)) e[t] = [n];
 	else switch (r) {
 		case 1:
@@ -20914,22 +20928,22 @@ function Rg(e, t, n, r) {
 	}
 	return e[t];
 }
-function zg(e) {
-	return Reflect.ownKeys(e).reduce((t, n) => (t[n] = [...e[n].filter(Ig(1))], t), {});
+function Hg(e) {
+	return Reflect.ownKeys(e).reduce((t, n) => (t[n] = [...e[n].filter(zg(1))], t), {});
 }
 //#endregion
 //#region node_modules/@pnp/core/behaviors/copy-from.js
-function Bg(e, t = "append", n) {
-	return (r) => Reflect.apply(Vg, r, [
+function Ug(e, t = "append", n) {
+	return (r) => Reflect.apply(Wg, r, [
 		e,
 		t,
 		n
 	]);
 }
-function Vg(e, t, n) {
-	if (!xg(e) || !xg(e.observers)) return this;
-	_g(n) || (n = () => !0);
-	let r = zg(e.observers), i = Object.keys(r).filter(n);
+function Wg(e, t, n) {
+	if (!wg(e) || !wg(e.observers)) return this;
+	bg(n) || (n = () => !0);
+	let r = Hg(e.observers), i = Object.keys(r).filter(n);
 	for (let e = 0; e < i.length; e++) {
 		let n = i[e], a = this.on[n];
 		t === "replace" && a.clear(), r[n].forEach((e) => a(e));
@@ -20938,7 +20952,7 @@ function Vg(e, t, n) {
 }
 //#endregion
 //#region node_modules/tslib/tslib.es6.mjs
-function Hg(e, t, n, r) {
+function Gg(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
 	else for (var s = e.length - 1; s >= 0; s--) (o = e[s]) && (a = (i < 3 ? o(a) : i > 3 ? o(t, n, a) : o(t, n)) || a);
@@ -20946,24 +20960,24 @@ function Hg(e, t, n, r) {
 }
 //#endregion
 //#region node_modules/@pnp/queryable/queryable.js
-var Ug = {
-	construct: Pg(),
-	pre: Mg(),
-	auth: Mg(),
-	send: Ng(),
-	parse: Mg(),
-	post: Mg(),
-	data: Ag()
-}, Wg = class extends Lg {
+var Kg = {
+	construct: Lg(),
+	pre: Fg(),
+	auth: Fg(),
+	send: Ig(),
+	parse: Fg(),
+	post: Fg(),
+	data: Ng()
+}, qg = class extends Bg {
 	constructor(e, t) {
-		super(Ug), this.InternalResolve = Symbol.for("Queryable_Resolve"), this.InternalReject = Symbol.for("Queryable_Reject"), this.InternalPromise = Symbol.for("Queryable_Promise"), this._query = new URLSearchParams(), this.moments[this.InternalPromise] = jg();
+		super(Kg), this.InternalResolve = Symbol.for("Queryable_Resolve"), this.InternalReject = Symbol.for("Queryable_Reject"), this.InternalPromise = Symbol.for("Queryable_Promise"), this._query = new URLSearchParams(), this.moments[this.InternalPromise] = Pg();
 		let n;
-		if (typeof e == "string") this._url = hg(e, t);
-		else if (vg(e)) {
+		if (typeof e == "string") this._url = vg(e, t);
+		else if (xg(e)) {
 			if (e.length !== 2) throw Error("When using the tuple param exactly two arguments are expected.");
 			if (typeof e[1] != "string") throw Error("Expected second tuple param to be a string.");
-			n = e[0], this._url = hg(e[1], t);
-		} else n = e, this._url = hg(n._url, t);
+			n = e[0], this._url = vg(e[1], t);
+		} else n = e, this._url = vg(n._url, t);
 		n !== void 0 && (this.observers = n.observers, this._inheritingObservers = !0);
 	}
 	concat(e) {
@@ -20971,7 +20985,7 @@ var Ug = {
 	}
 	toRequestUrl() {
 		let e = this.toUrl(), t = this.query.toString();
-		return bg(t) || (e += `${e.indexOf("?") > -1 ? "&" : "?"}${t}`), e;
+		return Cg(t) || (e += `${e.indexOf("?") > -1 ? "&" : "?"}${t}`), e;
 	}
 	get query() {
 		return this._query;
@@ -20982,7 +20996,7 @@ var Ug = {
 	execute(e) {
 		if (Reflect.ownKeys(this.observers).length < 1) throw Error("No observers registered for this request. (https://pnp.github.io/pnpjs/queryable/queryable#no-observers-registered-for-this-request)");
 		return setTimeout(async () => {
-			let t = gg(), n, r = (e, n) => {
+			let t = yg(), n, r = (e, n) => {
 				this.log(`[${t}] ${e}`, n);
 			};
 			try {
@@ -21018,34 +21032,34 @@ var Ug = {
 		}))[0];
 	}
 };
-Wg = Hg([Xg()], Wg);
-function Gg(e, t = { headers: {} }) {
+qg = Gg([$g()], qg);
+function Jg(e, t = { headers: {} }) {
 	return {
 		method: e,
 		...t,
 		headers: { ...t.headers }
 	};
 }
-function Kg(e) {
-	return this.start(Gg("GET", e));
+function Yg(e) {
+	return this.start(Jg("GET", e));
 }
-function qg(e) {
-	return this.start(Gg("POST", e));
+function Xg(e) {
+	return this.start(Jg("POST", e));
 }
-function Jg(e, t, n) {
+function Zg(e, t, n) {
 	return Reflect.apply(t, e, [n]);
 }
-function Yg(e) {
+function Qg(e) {
 	return (t, n) => {
 		let r = new e(t, n);
 		return r.emit.construct(t, n), r;
 	};
 }
-function Xg(e) {
+function $g(e) {
 	return (t) => new Proxy(t, { construct(t, n, r) {
 		let i = Object.assign(function(t) {
-			return _g(e) || (e = function(e) {
-				return Jg(this, Kg, e);
+			return bg(e) || (e = function(e) {
+				return Zg(this, Yg, e);
 			}), Reflect.apply(e, i, [t]);
 		}, Reflect.construct(t, n, r));
 		return Reflect.setPrototypeOf(i, r.prototype), i;
@@ -21053,7 +21067,7 @@ function Xg(e) {
 }
 //#endregion
 //#region node_modules/@pnp/queryable/behaviors/inject-headers.js
-function Zg(e, t = !1) {
+function e_(e, t = !1) {
 	return (n) => {
 		let r = async function(t, n, r) {
 			return n.headers = {
@@ -21070,39 +21084,39 @@ function Zg(e, t = !1) {
 }
 //#endregion
 //#region node_modules/@pnp/queryable/behaviors/parsers.js
-function Qg() {
-	return r_(async (e) => {
+function t_() {
+	return o_(async (e) => {
 		if (e.headers.has("Content-Length") && parseFloat(e.headers.get("Content-Length")) === 0 || e.status === 204) return {};
 		let t = await e.text();
-		return n_(t.replace(/\s/gi, "").length > 0 ? JSON.parse(t) : {});
+		return a_(t.replace(/\s/gi, "").length > 0 ? JSON.parse(t) : {});
 	});
 }
-function $g() {
-	return r_((e) => e.text());
+function n_() {
+	return o_((e) => e.text());
 }
-function e_() {
-	return r_((e) => e.json());
+function r_() {
+	return o_((e) => e.json());
 }
-async function t_(e, t, n) {
-	if (!t.ok) throw await i_.init(t);
+async function i_(e, t, n) {
+	if (!t.ok) throw await s_.init(t);
 	return [
 		e,
 		t,
 		n
 	];
 }
-function n_(e) {
+function a_(e) {
 	let t = e;
-	return Cg(e, "d") ? t = Cg(e.d, "results") ? e.d.results : e.d : Cg(e, "value") && (t = e.value), t;
+	return Eg(e, "d") ? t = Eg(e.d, "results") ? e.d.results : e.d : Eg(e, "value") && (t = e.value), t;
 }
-function r_(e) {
-	return (t) => (t.on.parse.replace(t_), t.on.parse(async (t, n, r) => (n.ok && r === void 0 && (r = await e(n)), [
+function o_(e) {
+	return (t) => (t.on.parse.replace(i_), t.on.parse(async (t, n, r) => (n.ok && r === void 0 && (r = await e(n)), [
 		t,
 		n,
 		r
 	])), t);
 }
-var i_ = class e extends Error {
+var s_ = class e extends Error {
 	constructor(e, t, n = t.status, r = t.statusText) {
 		super(e), this.response = t, this.status = n, this.statusText = r, this.isHttpRequestError = !0;
 	}
@@ -21113,7 +21127,7 @@ var i_ = class e extends Error {
 };
 //#endregion
 //#region node_modules/@pnp/queryable/behaviors/browser-fetch.js
-function a_(e) {
+function c_(e) {
 	let { interval: t, replace: n, retries: r } = {
 		replace: !0,
 		interval: 200,
@@ -21122,9 +21136,9 @@ function a_(e) {
 	};
 	return (e) => (n && e.on.send.clear(), e.on.send(function(e, n) {
 		let i, a = t, o = 0, s, c = async () => {
-			if (o >= r) throw s || new i_(`Retry count exceeded (${r}) for this request. ${i.status}: ${i.statusText};`, i);
+			if (o >= r) throw s || new s_(`Retry count exceeded (${r}) for this request. ${i.status}: ${i.statusText};`, i);
 			if (o++, i === void 0 || i?.status === 429 || i?.status === 503 || i?.status === 504) {
-				i !== void 0 && (i.headers.has("Retry-After") ? a = parseInt(i.headers.get("Retry-After"), 10) * 1e3 : a *= 2, this.log(`Attempt #${o} to retry request which failed with ${i.status}: ${i.statusText}`, 0), await wg(a));
+				i !== void 0 && (i.headers.has("Retry-After") ? a = parseInt(i.headers.get("Retry-After"), 10) * 1e3 : a *= 2, this.log(`Attempt #${o} to retry request which failed with ${i.status}: ${i.statusText}`, 0), await Dg(a));
 				try {
 					let t = e.toString();
 					return this.log(`Fetch: ${n.method} ${t}`, 0), i = await fetch(t, n), i.ok ? i : c();
@@ -21137,22 +21151,22 @@ function a_(e) {
 		return c();
 	}), e);
 }
-new kg();
+new Mg();
 //#endregion
 //#region node_modules/@pnp/queryable/behaviors/resolvers.js
-function o_() {
+function l_() {
 	return (e) => (e.on.data(function(e) {
 		this.emit[this.InternalResolve](e);
 	}), e);
 }
-function s_() {
+function u_() {
 	return (e) => (e.on.error(function(e) {
 		this.emit[this.InternalReject](e);
 	}), e);
 }
 //#endregion
 //#region node_modules/@pnp/queryable/index.js
-function c_(e, t, n, r) {
+function d_(e, t, n, r) {
 	Reflect.defineProperty(e.prototype, t, {
 		configurable: !0,
 		enumerable: !0,
@@ -21161,10 +21175,10 @@ function c_(e, t, n, r) {
 		}
 	});
 }
-function l_(e, t) {
-	return Object.assign({ body: Sg(e) }, t);
+function f_(e, t) {
+	return Object.assign({ body: Tg(e) }, t);
 }
-function u_(e, t) {
+function p_(e, t) {
 	return Object.assign({}, t, { headers: {
 		...t?.headers,
 		...e
@@ -21172,28 +21186,28 @@ function u_(e, t) {
 }
 //#endregion
 //#region node_modules/@pnp/sp/spqueryable.js
-var d_ = (e) => Yg(e), f_ = class extends Wg {
+var m_ = (e) => Qg(e), h_ = class extends qg {
 	constructor(e, t) {
 		if (typeof e == "string") {
 			let n = "", r = "";
-			if (yg(e) || e.lastIndexOf("/") < 0) r = e, n = hg(e, t);
+			if (Sg(e) || e.lastIndexOf("/") < 0) r = e, n = vg(e, t);
 			else if (e.lastIndexOf("/") > e.lastIndexOf("(")) {
 				let i = e.lastIndexOf("/");
-				r = e.slice(0, i), t = hg(e.slice(i), t), n = hg(r, t);
+				r = e.slice(0, i), t = vg(e.slice(i), t), n = vg(r, t);
 			} else {
 				let i = e.lastIndexOf("(");
-				r = e.slice(0, i), n = hg(e, t);
+				r = e.slice(0, i), n = vg(e, t);
 			}
 			super(n), this.parentUrl = r;
 		} else {
 			super(e, t);
-			let n = vg(e) ? e[0] : e;
-			this.parentUrl = vg(e) ? e[1] : n.toUrl();
+			let n = xg(e) ? e[0] : e;
+			this.parentUrl = xg(e) ? e[1] : n.toUrl();
 		}
 	}
 	toRequestUrl() {
 		let e = new URLSearchParams(this.query), t = this.toUrl().replace(/'!(@.+?)::((?:[^']|'')+)'/gi, (t, n, r) => (this.log(`Rewriting aliased parameter from match ${t} to label: ${n} value: ${r}`, 0), e.set(n, `'${r}'`), n)), n = e.toString();
-		return bg(n) || (t += `${t.indexOf("?") > -1 ? "&" : "?"}${n}`), t;
+		return Cg(n) || (t += `${t.indexOf("?") > -1 ? "&" : "?"}${n}`), t;
 	}
 	select(...e) {
 		return e.length > 0 && this.query.set("$select", e.join(",")), this;
@@ -21204,9 +21218,9 @@ var d_ = (e) => Yg(e), f_ = class extends Wg {
 	getParent(e, t, n = this.parentUrl) {
 		return e([this, n], t);
 	}
-}, p_ = d_(f_), m_ = class extends f_ {
+}, g_ = m_(h_), __ = class extends h_ {
 	filter(e) {
-		return typeof e == "object" ? (this.query.set("$filter", e.toString()), this) : typeof e == "function" ? (this.query.set("$filter", e(T_.Where()).toString()), this) : (this.query.set("$filter", e.toString()), this);
+		return typeof e == "object" ? (this.query.set("$filter", e.toString()), this) : typeof e == "function" ? (this.query.set("$filter", e(O_.Where()).toString()), this) : (this.query.set("$filter", e.toString()), this);
 	}
 	orderBy(e, t = !0) {
 		let n = "$orderby", r = this.query.has(n) ? this.query.get(n).split(",") : [];
@@ -21218,105 +21232,105 @@ var d_ = (e) => Yg(e), f_ = class extends Wg {
 	top(e) {
 		return this.query.set("$top", e.toString()), this;
 	}
-}, h_ = d_(m_), g_ = class extends f_ {}, __ = d_(g_);
-function v_() {
+}, v_ = m_(__), y_ = class extends h_ {}, b_ = m_(y_);
+function x_() {
 	return function() {
-		return x_(this);
+		return w_(this);
 	};
 }
-function y_() {
+function S_() {
 	return function(e = "*") {
-		return S_(this, {}, e);
+		return T_(this, {}, e);
 	};
 }
-var $ = (e, t) => Jg(e, qg, t), b_ = (e, t) => (t ||= {}, t.headers = {
+var $ = (e, t) => Zg(e, Xg, t), C_ = (e, t) => (t ||= {}, t.headers = {
 	...t.headers,
 	"X-HTTP-Method": "MERGE"
-}, $(e, t)), x_ = (e, t) => (t ||= {}, t.headers = {
+}, $(e, t)), w_ = (e, t) => (t ||= {}, t.headers = {
 	...t.headers || {},
 	"X-HTTP-Method": "DELETE"
-}, $(e, t)), S_ = (e, t, n = "*") => (t ||= {}, t.headers = {
+}, $(e, t)), T_ = (e, t, n = "*") => (t ||= {}, t.headers = {
 	...t.headers || {},
 	"IF-Match": n
-}, x_(e, t)), C_;
+}, w_(e, t)), E_;
 (function(e) {
 	e.Equals = "eq", e.NotEquals = "ne", e.GreaterThan = "gt", e.GreaterThanOrEqualTo = "ge", e.LessThan = "lt", e.LessThanOrEqualTo = "le", e.StartsWith = "startswith", e.SubstringOf = "substringof";
-})(C_ ||= {});
-var w_;
+})(E_ ||= {});
+var D_;
 (function(e) {
 	e.And = "and", e.AndWithSpace = " and ", e.Or = "or", e.OrWithSpace = " or ";
-})(w_ ||= {});
-var T_ = class {
+})(D_ ||= {});
+var O_ = class {
 	static Where() {
-		return new A_([]);
+		return new N_([]);
 	}
-}, E_ = class {
+}, k_ = class {
 	constructor(e) {
 		this.query = [], this.query = e;
 	}
-}, D_ = class extends E_ {
+}, A_ = class extends k_ {
 	constructor(e) {
 		super(e);
 	}
 	text(e) {
-		return new P_([...this.query, e]);
-	}
-	choice(e) {
-		return new P_([...this.query, e]);
-	}
-	multiChoice(e) {
-		return new P_([...this.query, e]);
-	}
-	number(e) {
 		return new L_([...this.query, e]);
 	}
+	choice(e) {
+		return new L_([...this.query, e]);
+	}
+	multiChoice(e) {
+		return new L_([...this.query, e]);
+	}
+	number(e) {
+		return new B_([...this.query, e]);
+	}
 	date(e) {
-		return new R_([...this.query, e]);
+		return new V_([...this.query, e]);
 	}
 	boolean(e) {
-		return new F_([...this.query, e]);
+		return new R_([...this.query, e]);
 	}
 	lookup(e) {
-		return new j_([...this.query], e);
+		return new P_([...this.query], e);
 	}
 	lookupId(e) {
 		let t = e.endsWith("Id") ? e : `${e}Id`;
-		return new L_([...this.query, t]);
+		return new B_([...this.query, t]);
 	}
-}, O_ = class extends D_ {
+}, j_ = class extends A_ {
 	or(...e) {
-		return new z_([...this.query, `(${e.map((e) => e.toString()).join(w_.OrWithSpace)})`]);
+		return new H_([...this.query, `(${e.map((e) => e.toString()).join(D_.OrWithSpace)})`]);
 	}
-}, k_ = class extends D_ {
+}, M_ = class extends A_ {
 	and(...e) {
-		return new z_([...this.query, `(${e.map((e) => e.toString()).join(w_.AndWithSpace)})`]);
+		return new H_([...this.query, `(${e.map((e) => e.toString()).join(D_.AndWithSpace)})`]);
 	}
-}, A_ = class extends D_ {
+}, N_ = class extends A_ {
 	or(...e) {
-		return e == null || e.length === 0 ? new D_([...this.query, w_.Or]) : new z_([...this.query, `(${e.map((e) => e.toString()).join(w_.OrWithSpace)})`]);
+		return e == null || e.length === 0 ? new A_([...this.query, D_.Or]) : new H_([...this.query, `(${e.map((e) => e.toString()).join(D_.OrWithSpace)})`]);
 	}
 	and(...e) {
-		return e == null || e.length === 0 ? new D_([...this.query, w_.And]) : new z_([...this.query, `(${e.map((e) => e.toString()).join(w_.AndWithSpace)})`]);
+		return e == null || e.length === 0 ? new A_([...this.query, D_.And]) : new H_([...this.query, `(${e.map((e) => e.toString()).join(D_.AndWithSpace)})`]);
 	}
-}, j_ = class extends E_ {
+}, P_ = class extends k_ {
 	constructor(e, t) {
 		super(e), this.LookupField = t;
 	}
 	Id(e) {
-		return new z_([
+		return new H_([
 			...this.query,
 			`${this.LookupField}/Id`,
-			C_.Equals,
+			E_.Equals,
 			e.toString()
 		]);
 	}
 	text(e) {
-		return new P_([...this.query, `${this.LookupField}/${e}`]);
-	}
-	number(e) {
 		return new L_([...this.query, `${this.LookupField}/${e}`]);
 	}
-}, M_ = class extends E_ {
+	number(e) {
+		return new B_([...this.query, `${this.LookupField}/${e}`]);
+	}
+}, F_ = class extends k_ {
 	constructor(e) {
 		super(e), this.LastIndex = e.length - 1, this.InternalName = e[this.LastIndex];
 	}
@@ -21324,127 +21338,127 @@ var T_ = class {
 		return `'${e}'`;
 	}
 	isNull() {
-		return new z_([
+		return new H_([
 			...this.query,
-			C_.Equals,
+			E_.Equals,
 			"null"
 		]);
 	}
 	isNotNull() {
-		return new z_([
+		return new H_([
 			...this.query,
-			C_.NotEquals,
+			E_.NotEquals,
 			"null"
 		]);
 	}
-}, N_ = class extends M_ {
+}, I_ = class extends F_ {
 	equals(e) {
-		return new z_([
+		return new H_([
 			...this.query,
-			C_.Equals,
+			E_.Equals,
 			this.toODataValue(e)
 		]);
 	}
 	notEquals(e) {
-		return new z_([
+		return new H_([
 			...this.query,
-			C_.NotEquals,
+			E_.NotEquals,
 			this.toODataValue(e)
 		]);
 	}
 	in(...e) {
-		return T_.Where().or(...e.map((e) => this.equals(e)));
+		return O_.Where().or(...e.map((e) => this.equals(e)));
 	}
 	notIn(...e) {
-		return T_.Where().and(...e.map((e) => this.notEquals(e)));
+		return O_.Where().and(...e.map((e) => this.notEquals(e)));
 	}
-}, P_ = class extends N_ {
+}, L_ = class extends I_ {
 	startsWith(e) {
-		let t = `${C_.StartsWith}(${this.InternalName}, ${this.toODataValue(e)})`;
-		return this.query[this.LastIndex] = t, new z_([...this.query]);
+		let t = `${E_.StartsWith}(${this.InternalName}, ${this.toODataValue(e)})`;
+		return this.query[this.LastIndex] = t, new H_([...this.query]);
 	}
 	contains(e) {
-		let t = `${C_.SubstringOf}(${this.toODataValue(e)}, ${this.InternalName})`;
-		return this.query[this.LastIndex] = t, new z_([...this.query]);
+		let t = `${E_.SubstringOf}(${this.toODataValue(e)}, ${this.InternalName})`;
+		return this.query[this.LastIndex] = t, new H_([...this.query]);
 	}
-}, F_ = class extends M_ {
+}, R_ = class extends F_ {
 	toODataValue(e) {
 		return `${e == null ? "null" : e ? 1 : 0}`;
 	}
 	isTrue() {
-		return new z_([
+		return new H_([
 			...this.query,
-			C_.Equals,
+			E_.Equals,
 			this.toODataValue(!0)
 		]);
 	}
 	isFalse() {
-		return new z_([
+		return new H_([
 			...this.query,
-			C_.Equals,
+			E_.Equals,
 			this.toODataValue(!1)
 		]);
 	}
 	isFalseOrNull() {
 		let e = `(${[
 			this.InternalName,
-			C_.Equals,
+			E_.Equals,
 			this.toODataValue(null),
-			w_.Or,
+			D_.Or,
 			this.InternalName,
-			C_.Equals,
+			E_.Equals,
 			this.toODataValue(!1)
 		].join(" ")})`;
-		return this.query[this.LastIndex] = e, new z_([...this.query]);
+		return this.query[this.LastIndex] = e, new H_([...this.query]);
 	}
-}, I_ = class extends N_ {
+}, z_ = class extends I_ {
 	greaterThan(e) {
-		return new z_([
+		return new H_([
 			...this.query,
-			C_.GreaterThan,
+			E_.GreaterThan,
 			this.toODataValue(e)
 		]);
 	}
 	greaterThanOrEquals(e) {
-		return new z_([
+		return new H_([
 			...this.query,
-			C_.GreaterThanOrEqualTo,
+			E_.GreaterThanOrEqualTo,
 			this.toODataValue(e)
 		]);
 	}
 	lessThan(e) {
-		return new z_([
+		return new H_([
 			...this.query,
-			C_.LessThan,
+			E_.LessThan,
 			this.toODataValue(e)
 		]);
 	}
 	lessThanOrEquals(e) {
-		return new z_([
+		return new H_([
 			...this.query,
-			C_.LessThanOrEqualTo,
+			E_.LessThanOrEqualTo,
 			this.toODataValue(e)
 		]);
 	}
-}, L_ = class extends I_ {
+}, B_ = class extends z_ {
 	toODataValue(e) {
 		return `${e}`;
 	}
-}, R_ = class extends I_ {
+}, V_ = class extends z_ {
 	toODataValue(e) {
 		return `'${e.toISOString()}'`;
 	}
 	isBetween(e, t) {
 		let n = `(${[
 			this.InternalName,
-			C_.GreaterThan,
+			E_.GreaterThan,
 			this.toODataValue(e),
-			w_.And,
+			D_.And,
 			this.InternalName,
-			C_.LessThan,
+			E_.LessThan,
 			this.toODataValue(t)
 		].join(" ")})`;
-		return this.query[this.LastIndex] = n, new z_([...this.query]);
+		return this.query[this.LastIndex] = n, new H_([...this.query]);
 	}
 	isToday() {
 		let e = /* @__PURE__ */ new Date();
@@ -21452,19 +21466,19 @@ var T_ = class {
 		let t = /* @__PURE__ */ new Date();
 		return t.setHours(23, 59, 59, 999), this.isBetween(e, t);
 	}
-}, z_ = class e extends E_ {
+}, H_ = class e extends k_ {
 	and(...t) {
-		return t == null || t.length === 0 ? new O_([...this.query, w_.And]) : new e([
+		return t == null || t.length === 0 ? new j_([...this.query, D_.And]) : new e([
 			...this.query,
-			w_.And,
-			`(${t.map((e) => e.toString()).join(w_.AndWithSpace)})`
+			D_.And,
+			`(${t.map((e) => e.toString()).join(D_.AndWithSpace)})`
 		]);
 	}
 	or(...t) {
-		return t == null || t.length === 0 ? new k_([...this.query, w_.Or]) : new e([
+		return t == null || t.length === 0 ? new M_([...this.query, D_.Or]) : new e([
 			...this.query,
-			w_.Or,
-			`(${t.map((e) => e.toString()).join(w_.OrWithSpace)})`
+			D_.Or,
+			`(${t.map((e) => e.toString()).join(D_.OrWithSpace)})`
 		]);
 	}
 	toString() {
@@ -21473,7 +21487,7 @@ var T_ = class {
 };
 //#endregion
 //#region node_modules/@pnp/sp/decorators.js
-function B_(e) {
+function U_(e) {
 	return function(t) {
 		return class extends t {
 			constructor(...t) {
@@ -21484,9 +21498,9 @@ function B_(e) {
 }
 //#endregion
 //#region node_modules/@pnp/sp/fi.js
-var V_ = class {
+var W_ = class {
 	constructor(e = "") {
-		this._root = p_(e);
+		this._root = g_(e);
 	}
 	using(...e) {
 		return this._root.using(...e), this;
@@ -21495,33 +21509,33 @@ var V_ = class {
 		return e(this._root, t);
 	}
 };
-function H_(e = "") {
-	return typeof e == "object" && !Reflect.has(e, "length") && (e = e._root), new V_(e);
+function G_(e = "") {
+	return typeof e == "object" && !Reflect.has(e, "length") && (e = e._root), new W_(e);
 }
 //#endregion
 //#region node_modules/@pnp/sp/types.js
-var U_;
+var K_;
 (function(e) {
 	e[e.None = 0] = "None", e[e.User = 1] = "User", e[e.DistributionList = 2] = "DistributionList", e[e.SecurityGroup = 4] = "SecurityGroup", e[e.SharePointGroup = 8] = "SharePointGroup", e[e.All = 15] = "All";
-})(U_ ||= {});
-var W_;
+})(K_ ||= {});
+var q_;
 (function(e) {
 	e[e.None = 0] = "None", e[e.UserInfoList = 1] = "UserInfoList", e[e.Windows = 2] = "Windows", e[e.MembershipProvider = 4] = "MembershipProvider", e[e.RoleProvider = 8] = "RoleProvider", e[e.All = 15] = "All";
-})(W_ ||= {});
-var G_;
+})(q_ ||= {});
+var J_;
 (function(e) {
 	e[e.Invalid = -1] = "Invalid", e[e.DefaultView = 0] = "DefaultView", e[e.NormalView = 1] = "NormalView", e[e.DialogView = 2] = "DialogView", e[e.View = 3] = "View", e[e.DisplayForm = 4] = "DisplayForm", e[e.DisplayFormDialog = 5] = "DisplayFormDialog", e[e.EditForm = 6] = "EditForm", e[e.EditFormDialog = 7] = "EditFormDialog", e[e.NewForm = 8] = "NewForm", e[e.NewFormDialog = 9] = "NewFormDialog", e[e.SolutionForm = 10] = "SolutionForm", e[e.PAGE_MAXITEMS = 11] = "PAGE_MAXITEMS";
-})(G_ ||= {});
+})(J_ ||= {});
 //#endregion
 //#region node_modules/@pnp/sp/utils/extract-web-url.js
-function K_(e) {
-	if (bg(e)) return "";
+function Y_(e) {
+	if (Cg(e)) return "";
 	let t = e.indexOf("_api/");
 	return t < 0 && (t = e.indexOf("_vti_bin/")), t > -1 ? e.substring(0, t) : e;
 }
 //#endregion
 //#region node_modules/@pnp/sp/utils/odata-url-from.js
-function q_(e) {
+function X_(e) {
 	let t = [], n = [
 		"odata.type",
 		"odata.editLink",
@@ -21529,29 +21543,29 @@ function q_(e) {
 		"odata.metadata",
 		"odata.id"
 	];
-	if (Cg(e, n[0]) && e[n[0]] === "SP.Web") Cg(e, n[4]) ? t.push(e[n[4]]) : Cg(e, n[2]) && t.push(e.__metadata.uri);
-	else if (Cg(e, n[3]) && Cg(e, n[1])) {
-		let r = yg(e[n[1]]) ? e[n[1]].split("_api")[1] : e[n[1]];
-		t.push(K_(e[n[3]]), "_api", r);
-	} else Cg(e, n[1]) ? t.push("_api", e[n[1]]) : Cg(e, n[2]) && t.push(e.__metadata.uri);
-	return t.length < 1 ? "" : hg(...t);
+	if (Eg(e, n[0]) && e[n[0]] === "SP.Web") Eg(e, n[4]) ? t.push(e[n[4]]) : Eg(e, n[2]) && t.push(e.__metadata.uri);
+	else if (Eg(e, n[3]) && Eg(e, n[1])) {
+		let r = Sg(e[n[1]]) ? e[n[1]].split("_api")[1] : e[n[1]];
+		t.push(Y_(e[n[3]]), "_api", r);
+	} else Eg(e, n[1]) ? t.push("_api", e[n[1]]) : Eg(e, n[2]) && t.push(e.__metadata.uri);
+	return t.length < 1 ? "" : vg(...t);
 }
 //#endregion
 //#region node_modules/@pnp/sp/utils/to-resource-path.js
-function J_(e) {
+function Z_(e) {
 	return { DecodedUrl: e };
 }
 //#endregion
 //#region node_modules/@pnp/sp/utils/encode-path-str.js
-function Y_(e) {
-	return bg(e) ? "" : /!(@.*?)::(.*?)/gi.test(e) ? e.replace(/!(@.*?)::(.*)$/gi, (e, t, n) => `!${t}::${n.replace(/'/gi, "''")}`) : encodeURIComponent(e.replace(/'/gi, "''"));
+function Q_(e) {
+	return Cg(e) ? "" : /!(@.*?)::(.*?)/gi.test(e) ? e.replace(/!(@.*?)::(.*)$/gi, (e, t, n) => `!${t}::${n.replace(/'/gi, "''")}`) : encodeURIComponent(e.replace(/'/gi, "''"));
 }
 //#endregion
 //#region node_modules/@pnp/sp/behaviors/telemetry.js
-function X_() {
+function $_() {
 	return (e) => (e.on.pre(async function(e, t, n) {
 		let r = "PnPCoreJS:4.18.0:", { pathname: i } = new URL(e);
-		return r = i.split("/").filter((e) => !bg(e) && [
+		return r = i.split("/").filter((e) => !Cg(e) && [
 			"_api",
 			"v2.1",
 			"v2.0"
@@ -21567,24 +21581,24 @@ function X_() {
 }
 //#endregion
 //#region node_modules/@pnp/sp/behaviors/defaults.js
-function Z_() {
+function ev() {
 	return (e) => (e.on.pre(async (e, t, n) => (t.cache = "no-cache", t.credentials = "same-origin", [
 		e,
 		t,
 		n
-	])), e.using(X_(), s_(), o_()), e);
+	])), e.using($_(), u_(), l_()), e);
 }
-function Q_() {
-	return (e) => (e.using(Zg({
+function tv() {
+	return (e) => (e.using(e_({
 		Accept: "application/json",
 		"Content-Type": "application/json;charset=utf-8"
 	})), e);
 }
 //#endregion
 //#region node_modules/@pnp/sp/webs/types.js
-var $_ = class extends m_ {
+var nv = class extends __ {
 	async add(e, t, n = "", r = "STS", i = 1033, a = !0) {
-		let o = l_({ parameters: {
+		let o = f_({ parameters: {
 			Description: n,
 			Language: i,
 			Title: e,
@@ -21592,58 +21606,58 @@ var $_ = class extends m_ {
 			UseSamePermissionsAsParentSite: a,
 			WebTemplate: r
 		} });
-		return $(ev(this, "add"), o);
+		return $(rv(this, "add"), o);
 	}
 };
-$_ = Hg([B_("webs")], $_);
-var ev = d_($_);
-function tv(e, t) {
+nv = Gg([U_("webs")], nv);
+var rv = m_(nv);
+function iv(e, t) {
 	let n = "_api/web", r = /(_api[/|\\](site\/rootweb|site|web))/i.exec(e);
-	return r?.length > 0 && (e = K_(e), n = r[1]), t?.indexOf("_api") < 0 && (e = hg(e, n)), e;
+	return r?.length > 0 && (e = Y_(e), n = r[1]), t?.indexOf("_api") < 0 && (e = vg(e, n)), e;
 }
-var nv = class extends g_ {
+var av = class extends y_ {
 	constructor(e, t) {
-		e = typeof e == "string" ? tv(e, t) : vg(e) ? [e[0], tv(e[1], t)] : [e, tv(e.toUrl(), t)], super(e, t), this.delete = v_();
+		e = typeof e == "string" ? iv(e, t) : xg(e) ? [e[0], iv(e[1], t)] : [e, iv(e.toUrl(), t)], super(e, t), this.delete = x_();
 	}
 	get webs() {
-		return ev(this);
+		return rv(this);
 	}
 	get allProperties() {
-		return __(this, "allproperties");
+		return b_(this, "allproperties");
 	}
 	get webinfos() {
-		return h_(this, "webinfos");
+		return v_(this, "webinfos");
 	}
 	async getParentWeb() {
 		let { Url: e, ParentWeb: t } = await this.select("Url", "ParentWeb/ServerRelativeUrl").expand("ParentWeb")();
-		return t?.ServerRelativeUrl ? rv([this, hg(new URL(e).origin, t.ServerRelativeUrl)]) : null;
+		return t?.ServerRelativeUrl ? ov([this, vg(new URL(e).origin, t.ServerRelativeUrl)]) : null;
 	}
 	async update(e) {
-		return b_(this, l_(e));
+		return C_(this, f_(e));
 	}
 	applyTheme(e, t, n, r) {
-		let i = l_({
+		let i = f_({
 			backgroundImageUrl: n,
 			colorPaletteUrl: e,
 			fontSchemeUrl: t,
 			shareGenerated: r
 		});
-		return $(rv(this, "applytheme"), i);
+		return $(ov(this, "applytheme"), i);
 	}
 	applyWebTemplate(e) {
-		return $(rv(this, `applywebtemplate(webTemplate='${Y_(e)}')`));
+		return $(ov(this, `applywebtemplate(webTemplate='${Q_(e)}')`));
 	}
 	getChanges(e) {
-		return $(rv(this, "getchanges"), l_({ query: e }));
+		return $(ov(this, "getchanges"), f_({ query: e }));
 	}
 	mapToIcon(e, t = 0, n = "") {
-		return rv(this, `maptoicon(filename='${Y_(e)}',progid='${Y_(n)}',size=${t})`)();
+		return ov(this, `maptoicon(filename='${Q_(e)}',progid='${Q_(n)}',size=${t})`)();
 	}
 	getStorageEntity(e) {
-		return rv(this, `getStorageEntity('${Y_(e)}')`)();
+		return ov(this, `getStorageEntity('${Q_(e)}')`)();
 	}
 	setStorageEntity(e, t, n = "", r = "") {
-		return $(rv(this, "setStorageEntity"), l_({
+		return $(ov(this, "setStorageEntity"), f_({
 			comments: r,
 			description: n,
 			key: e,
@@ -21651,48 +21665,48 @@ var nv = class extends g_ {
 		}));
 	}
 	removeStorageEntity(e) {
-		return $(rv(this, `removeStorageEntity('${Y_(e)}')`));
+		return $(ov(this, `removeStorageEntity('${Q_(e)}')`));
 	}
 	getSubwebsFilteredForCurrentUser(e = -1, t = -1) {
-		return h_(this, `getSubwebsFilteredForCurrentUser(nWebTemplateFilter=${e},nConfigurationFilter=${t})`);
+		return v_(this, `getSubwebsFilteredForCurrentUser(nWebTemplateFilter=${e},nConfigurationFilter=${t})`);
 	}
 	availableWebTemplates(e = 1033, t = !0) {
-		return h_(this, `getavailablewebtemplates(lcid=${e},doincludecrosslanguage=${t})`);
+		return v_(this, `getavailablewebtemplates(lcid=${e},doincludecrosslanguage=${t})`);
 	}
 };
-nv = Hg([B_("_api/web")], nv);
-var rv = d_(nv);
-V_.prototype.batched = function(e) {
-	let t = H_(this), [n, r] = cv(t._root, e);
+av = Gg([U_("_api/web")], av);
+var ov = m_(av);
+W_.prototype.batched = function(e) {
+	let t = G_(this), [n, r] = dv(t._root, e);
 	return t.using(n), [t, r];
-}, nv.prototype.batched = function(e) {
-	let t = rv(this), [n, r] = cv(t, e);
+}, av.prototype.batched = function(e) {
+	let t = ov(this), [n, r] = dv(t, e);
 	return t.using(n), [t, r];
 };
-var iv = Symbol.for("batch_registration"), av = Symbol.for("batch_request");
-function ov() {
-	return r_(async (e) => uv(await e.text()));
+var sv = Symbol.for("batch_registration"), cv = Symbol.for("batch_request");
+function lv() {
+	return o_(async (e) => pv(await e.text()));
 }
-var sv = class extends f_ {
+var uv = class extends h_ {
 	constructor(e, t = e.toUrl().replace(/_api[\\|/].*$/i, "")) {
-		super(t, "_api/$batch"), this.requestBaseUrl = t, this.using(Bg(e, "replace"), ov()), this.on.dispose(() => {
-			e.using(Bg(this, "replace", (e) => /(auth|send|pre|init)/i.test(e)));
+		super(t, "_api/$batch"), this.requestBaseUrl = t, this.using(Ug(e, "replace"), lv()), this.on.dispose(() => {
+			e.using(Ug(this, "replace", (e) => /(auth|send|pre|init)/i.test(e)));
 		});
 	}
 };
-function cv(e, t) {
-	let n = [], r = [], i = [], a = new sv(e), o = gg(), s = new sv(e), { headersCopyPattern: c, maxRequests: l } = {
+function dv(e, t) {
+	let n = [], r = [], i = [], a = new uv(e), o = yg(), s = new uv(e), { headersCopyPattern: c, maxRequests: l } = {
 		headersCopyPattern: /Accept|Content-Type|IF-Match/i,
 		maxRequests: 20,
 		...t
 	};
 	return [(e) => (e.on.init(function() {
-		if (_g(this[iv])) throw Error("This instance is already part of a batch. Please review the docs at https://pnp.github.io/pnpjs/concepts/batching#reuse.");
+		if (bg(this[sv])) throw Error("This instance is already part of a batch. Please review the docs at https://pnp.github.io/pnpjs/concepts/batching#reuse.");
 		return n.push(new Promise((e) => {
-			this[iv] = e;
+			this[sv] = e;
 		})), this;
 	}), e.on.pre(async function(e, t, n) {
-		return Cg(t.headers, "X-PnP-BatchNever") ? (typeof this[av] == "function" && (this[av](), delete this[av]), this.using(Bg(s, "replace", (e) => /(init|pre)/i.test(e))), [
+		return Eg(t.headers, "X-PnP-BatchNever") ? (typeof this[cv] == "function" && (this[cv](), delete this[cv]), this.using(Ug(s, "replace", (e) => /(init|pre)/i.test(e))), [
 			e,
 			t,
 			n
@@ -21706,10 +21720,10 @@ function cv(e, t) {
 				]);
 			});
 			return this.log(`[batch:${o}] (${(/* @__PURE__ */ new Date()).getTime()}) Adding request ${t.method} ${e.toString()} to batch.`, 0), r.push(new Promise((e) => {
-				this[av] = e;
-			})), this[iv](), n;
+				this[cv] = e;
+			})), this[sv](), n;
 		}), this.on.dispose(function() {
-			_g(this[iv]) && (this[iv](), delete this[iv]), _g(this[av]) && (this[av](), delete this[av], this.using(Bg(s, "replace", (e) => /(auth|pre|send|init|dispose)/i.test(e))));
+			bg(this[sv]) && (this[sv](), delete this[sv]), bg(this[cv]) && (this[cv](), delete this[cv], this.using(Ug(s, "replace", (e) => /(auth|pre|send|init|dispose)/i.test(e))));
 		}), [
 			e,
 			t,
@@ -21722,8 +21736,8 @@ function cv(e, t) {
 			let t = e.splice(0, l), n = [], r = "";
 			for (let e = 0; e < t.length; e++) {
 				let [, i, s] = t[e];
-				s.method === "GET" ? (r.length > 0 && (n.push(`--changeset_${r}--\n\n`), r = ""), n.push(`--batch_${o}\n`)) : (r.length < 1 && (r = gg(), n.push(`--batch_${o}\n`), n.push(`Content-Type: multipart/mixed; boundary="changeset_${r}"\n\n`)), n.push(`--changeset_${r}\n`)), n.push("Content-Type: application/http\n"), n.push("Content-Transfer-Encoding: binary\n\n");
-				let l = new Headers(s.headers), u = yg(i) ? i : hg(a.requestBaseUrl, i);
+				s.method === "GET" ? (r.length > 0 && (n.push(`--changeset_${r}--\n\n`), r = ""), n.push(`--batch_${o}\n`)) : (r.length < 1 && (r = yg(), n.push(`--batch_${o}\n`), n.push(`Content-Type: multipart/mixed; boundary="changeset_${r}"\n\n`)), n.push(`--changeset_${r}\n`)), n.push("Content-Type: application/http\n"), n.push("Content-Transfer-Encoding: binary\n\n");
+				let l = new Headers(s.headers), u = Sg(i) ? i : vg(a.requestBaseUrl, i);
 				if (s.method !== "GET") {
 					let e = s.method;
 					l.has("X-HTTP-Method") && (e = l.get("X-HTTP-Method"), l.delete("X-HTTP-Method")), n.push(`${e} ${u} HTTP/1.1\n`);
@@ -21743,7 +21757,7 @@ function cv(e, t) {
 		await Promise.all(r).then(() => void 0);
 	}];
 }
-function lv() {
+function fv() {
 	return (e) => (e.on.pre.prepend(async function(e, t, n) {
 		return t.headers = {
 			...t.headers,
@@ -21755,7 +21769,7 @@ function lv() {
 		];
 	}), e);
 }
-function uv(e) {
+function pv(e) {
 	let t = [], n = "--batchresponse_", r = /* @__PURE__ */ RegExp("^HTTP/[0-9.]+ +([0-9]+) +(.*)", "i"), i = e.split("\n"), a = "batch", o, s, c = {}, l = [];
 	for (let e = 0; e < i.length; ++e) {
 		let u = i[e];
@@ -21795,26 +21809,26 @@ function uv(e) {
 }
 //#endregion
 //#region node_modules/@pnp/sp/behaviors/request-digest.js
-function dv(e) {
+function mv(e) {
 	let t = /* @__PURE__ */ new Date();
-	return !xg(e) || t > e.expiration ? null : e;
+	return !wg(e) || t > e.expiration ? null : e;
 }
-var fv = /* @__PURE__ */ new Map();
-function pv(e) {
+var hv = /* @__PURE__ */ new Map();
+function gv(e) {
 	return (t) => (t.on.pre(async function(t, n, r) {
 		return this.on.auth(async (t, n) => {
-			if (/get/i.test(n.method) || n.headers && (Cg(n.headers, "X-RequestDigest") || Cg(n.headers, "Authorization") || Cg(n.headers, "X-PnPjs-NoDigest"))) return [t, n];
-			let r = t.toString(), i = K_(r), a = dv(fv.get(i));
-			return !xg(a) && _g(e) && (a = dv(e(r, n))), xg(a) || (a = await $(p_([this, hg(i, "_api/contextinfo")]).using(e_(), lv()), { headers: {
+			if (/get/i.test(n.method) || n.headers && (Eg(n.headers, "X-RequestDigest") || Eg(n.headers, "Authorization") || Eg(n.headers, "X-PnPjs-NoDigest"))) return [t, n];
+			let r = t.toString(), i = Y_(r), a = mv(hv.get(i));
+			return !wg(a) && bg(e) && (a = mv(e(r, n))), wg(a) || (a = await $(g_([this, vg(i, "_api/contextinfo")]).using(r_(), fv()), { headers: {
 				Accept: "application/json",
 				"X-PnPjs-NoDigest": "1"
 			} }).then((e) => ({
-				expiration: mg(/* @__PURE__ */ new Date(), "second", e.FormDigestTimeoutSeconds),
+				expiration: _g(/* @__PURE__ */ new Date(), "second", e.FormDigestTimeoutSeconds),
 				value: e.FormDigestValue
-			}))), xg(a) && (n.headers = {
+			}))), wg(a) && (n.headers = {
 				"X-RequestDigest": a.value,
 				...n.headers
-			}, fv.set(i, a)), [t, n];
+			}, hv.set(i, a)), [t, n];
 		}), [
 			t,
 			n,
@@ -21824,9 +21838,9 @@ function pv(e) {
 }
 //#endregion
 //#region node_modules/@pnp/sp/behaviors/spbrowser.js
-function mv(e) {
-	if (e?.baseUrl && !yg(e.baseUrl)) throw Error("SPBrowser props.baseUrl must be absolute when supplied.");
-	return (t) => (t.using(Q_(), Z_(), a_(), Qg(), pv()), yg(e?.baseUrl) && t.on.pre.prepend(async (t, n, r) => (yg(t) || (t = hg(e.baseUrl, t)), [
+function _v(e) {
+	if (e?.baseUrl && !Sg(e.baseUrl)) throw Error("SPBrowser props.baseUrl must be absolute when supplied.");
+	return (t) => (t.using(tv(), ev(), c_(), t_(), gv()), Sg(e?.baseUrl) && t.on.pre.prepend(async (t, n, r) => (Sg(t) || (t = vg(e.baseUrl, t)), [
 		t,
 		n,
 		r
@@ -21834,21 +21848,21 @@ function mv(e) {
 }
 //#endregion
 //#region node_modules/@pnp/sp/webs/index.js
-Reflect.defineProperty(V_.prototype, "web", {
+Reflect.defineProperty(W_.prototype, "web", {
 	configurable: !0,
 	enumerable: !0,
 	get: function() {
-		return this.create(rv);
+		return this.create(ov);
 	}
 });
 //#endregion
 //#region node_modules/@pnp/sp/lists/types.js
-var hv = class extends m_ {
+var vv = class extends __ {
 	getById(e) {
-		return vv(this).concat(`('${e}')`);
+		return xv(this).concat(`('${e}')`);
 	}
 	getByTitle(e) {
-		return vv(this, `getByTitle('${Y_(e)}')`);
+		return xv(this, `getByTitle('${Q_(e)}')`);
 	}
 	async add(e, t = "", n = 100, r = !1, i = {}) {
 		let a = {
@@ -21859,7 +21873,7 @@ var hv = class extends m_ {
 			Title: e,
 			...i
 		};
-		return $(this, l_(a));
+		return $(this, f_(a));
 	}
 	async ensure(e, t = "", n = 100, r = !1, i = {}) {
 		let a = {
@@ -21883,70 +21897,70 @@ var hv = class extends m_ {
 		}
 	}
 	async ensureSiteAssetsLibrary() {
-		let e = await $(gv(this, "ensuresiteassetslibrary"));
-		return vv([this, q_(e)]);
+		let e = await $(yv(this, "ensuresiteassetslibrary"));
+		return xv([this, X_(e)]);
 	}
 	async ensureSitePagesLibrary() {
-		let e = await $(gv(this, "ensuresitepageslibrary"));
-		return vv([this, q_(e)]);
+		let e = await $(yv(this, "ensuresitepageslibrary"));
+		return xv([this, X_(e)]);
 	}
 };
-hv = Hg([B_("lists")], hv);
-var gv = d_(hv), _v = class extends g_ {
+vv = Gg([U_("lists")], vv);
+var yv = m_(vv), bv = class extends y_ {
 	constructor() {
-		super(...arguments), this.delete = y_();
+		super(...arguments), this.delete = S_();
 	}
 	get effectiveBasePermissions() {
-		return p_(this, "EffectiveBasePermissions");
+		return g_(this, "EffectiveBasePermissions");
 	}
 	get eventReceivers() {
-		return h_(this, "EventReceivers");
+		return v_(this, "EventReceivers");
 	}
 	get relatedFields() {
-		return p_(this, "getRelatedFields");
+		return g_(this, "getRelatedFields");
 	}
 	get informationRightsManagementSettings() {
-		return p_(this, "InformationRightsManagementSettings");
+		return g_(this, "InformationRightsManagementSettings");
 	}
 	async update(e, t = "*") {
-		return await b_(this, l_(e, u_({ "IF-Match": t })));
+		return await C_(this, f_(e, p_({ "IF-Match": t })));
 	}
 	getChanges(e) {
-		return $(vv(this, "getchanges"), l_({ query: e }));
+		return $(xv(this, "getchanges"), f_({ query: e }));
 	}
 	getItemsByCAMLQuery(e, ...t) {
-		return $(vv(this, "getitems").expand(...t), l_({ query: e }));
+		return $(xv(this, "getitems").expand(...t), f_({ query: e }));
 	}
 	getListItemChangesSinceToken(e) {
-		return $(vv(this, "getlistitemchangessincetoken").using($g()), l_({ query: e }));
+		return $(xv(this, "getlistitemchangessincetoken").using(n_()), f_({ query: e }));
 	}
 	async recycle() {
-		return $(vv(this, "recycle"));
+		return $(xv(this, "recycle"));
 	}
 	async renderListData(e) {
-		let t = vv(this, "renderlistdata(@viewXml)");
+		let t = xv(this, "renderlistdata(@viewXml)");
 		t.query.set("@viewXml", `'${e}'`);
 		let n = await $(t);
 		return JSON.parse(n);
 	}
 	renderListDataAsStream(e, t = null, n = /* @__PURE__ */ new Map()) {
-		Cg(e, "RenderOptions") && vg(e.RenderOptions) && (e.RenderOptions = e.RenderOptions.reduce((e, t) => e + t));
-		let r = vv(this, "RenderListDataAsStream");
-		return n && n.size > 0 && n.forEach((e, t) => r.query.set(t, e)), $(r, l_(xg(t) ? {
+		Eg(e, "RenderOptions") && xg(e.RenderOptions) && (e.RenderOptions = e.RenderOptions.reduce((e, t) => e + t));
+		let r = xv(this, "RenderListDataAsStream");
+		return n && n.size > 0 && n.forEach((e, t) => r.query.set(t, e)), $(r, f_(wg(t) ? {
 			parameters: e,
 			overrideParameters: t
 		} : { parameters: e }));
 	}
 	async renderListFormData(e, t, n) {
-		let r = await $(vv(this, `renderlistformdata(itemid=${e}, formid='${t}', mode='${n}')`));
+		let r = await $(xv(this, `renderlistformdata(itemid=${e}, formid='${t}', mode='${n}')`));
 		return JSON.parse(r);
 	}
 	async reserveListItemId() {
-		return $(vv(this, "reservelistitemid"));
+		return $(xv(this, "reservelistitemid"));
 	}
 	async addValidateUpdateItemUsingPath(e, t, n = !1, r, i) {
-		let a = { FolderPath: J_(t) };
-		return xg(i) && (i.leafName && (a.LeafName = J_(i.leafName)), i.objectType && (a.UnderlyingObjectType = i.objectType)), $(vv(this, "AddValidateUpdateItemUsingPath()"), l_({
+		let a = { FolderPath: Z_(t) };
+		return wg(i) && (i.leafName && (a.LeafName = Z_(i.leafName)), i.objectType && (a.UnderlyingObjectType = i.objectType)), $(xv(this, "AddValidateUpdateItemUsingPath()"), f_({
 			bNewDocumentUpdate: n,
 			checkInComment: r,
 			formValues: e,
@@ -21970,38 +21984,38 @@ var gv = d_(hv), _v = class extends g_ {
 			}
 		};
 	}
-}, vv = d_(_v), yv;
+}, xv = m_(bv), Sv;
 (function(e) {
 	e[e.None = 0] = "None", e[e.ContextInfo = 1] = "ContextInfo", e[e.ListData = 2] = "ListData", e[e.ListSchema = 4] = "ListSchema", e[e.MenuView = 8] = "MenuView", e[e.ListContentType = 16] = "ListContentType", e[e.FileSystemItemId = 32] = "FileSystemItemId", e[e.ClientFormSchema = 64] = "ClientFormSchema", e[e.QuickLaunch = 128] = "QuickLaunch", e[e.Spotlight = 256] = "Spotlight", e[e.Visualization = 512] = "Visualization", e[e.ViewMetadata = 1024] = "ViewMetadata", e[e.DisableAutoHyperlink = 2048] = "DisableAutoHyperlink", e[e.EnableMediaTAUrls = 4096] = "EnableMediaTAUrls", e[e.ParentInfo = 8192] = "ParentInfo", e[e.PageContextInfo = 16384] = "PageContextInfo", e[e.ClientSideComponentManifest = 32768] = "ClientSideComponentManifest", e[e.ListAvailableContentTypes = 65536] = "ListAvailableContentTypes", e[e.FolderContentTypeOrder = 131072] = "FolderContentTypeOrder", e[e.GridInitInfo = 262144] = "GridInitInfo", e[e.SiteUrlAsMediaTASPItemHost = 524288] = "SiteUrlAsMediaTASPItemHost", e[e.AddToOneDrive = 1048576] = "AddToOneDrive", e[e.SPFXCustomActions = 2097152] = "SPFXCustomActions", e[e.CustomActions = 4194304] = "CustomActions";
-})(yv ||= {});
-var bv;
+})(Sv ||= {});
+var Cv;
 (function(e) {
 	e[e.Display = 1] = "Display", e[e.Edit = 2] = "Edit", e[e.New = 3] = "New";
-})(bv ||= {}), c_(nv, "lists", gv), c_(nv, "siteUserInfoList", vv), c_(nv, "defaultDocumentLibrary", vv), c_(nv, "customListTemplates", h_, "getcustomlisttemplates"), nv.prototype.getList = function(e) {
-	return vv(this, `getList('${Y_(e)}')`);
-}, nv.prototype.getCatalog = async function(e) {
-	let t = await rv(this, `getcatalog(${e})`).select("Id")();
-	return vv([this, q_(t)]);
+})(Cv ||= {}), d_(av, "lists", yv), d_(av, "siteUserInfoList", xv), d_(av, "defaultDocumentLibrary", xv), d_(av, "customListTemplates", v_, "getcustomlisttemplates"), av.prototype.getList = function(e) {
+	return xv(this, `getList('${Q_(e)}')`);
+}, av.prototype.getCatalog = async function(e) {
+	let t = await ov(this, `getcatalog(${e})`).select("Id")();
+	return xv([this, X_(t)]);
 };
 //#endregion
 //#region node_modules/@pnp/sp/items/types.js
-var xv = class extends m_ {
+var wv = class extends __ {
 	getById(e) {
-		return Cv(this).concat(`(${e})`);
+		return Ev(this).concat(`(${e})`);
 	}
 	getItemByStringId(e) {
-		return Cv([this, this.parentUrl], `getItemByStringId('${e}')`);
+		return Ev([this, this.parentUrl], `getItemByStringId('${e}')`);
 	}
 	skip(e, t = !1) {
 		return t ? this.query.set("$skiptoken", `Paged=TRUE&PagedPrev=TRUE&p_ID=${e}`) : this.query.set("$skiptoken", `Paged=TRUE&p_ID=${e}`), this;
 	}
 	[Symbol.asyncIterator]() {
-		let e = h_(this).using(r_(async (e) => {
-			let t = await e.json(), n = Cg(t, "d") && Cg(t.d, "__next") ? t.d.__next : t["odata.nextLink"];
+		let e = v_(this).using(o_(async (e) => {
+			let t = await e.json(), n = Eg(t, "d") && Eg(t.d, "__next") ? t.d.__next : t["odata.nextLink"];
 			return {
 				hasNext: typeof n == "string" && n.length > 0,
 				nextLink: n,
-				value: n_(t)
+				value: a_(t)
 			};
 		})), t = [
 			"$top",
@@ -22013,7 +22027,7 @@ var xv = class extends m_ {
 		];
 		for (let n = 0; n < t.length; n++) {
 			let r = this.query.get(t[n]);
-			xg(r) && e.query.set(t[n], r);
+			wg(r) && e.query.set(t[n], r);
 		}
 		return {
 			_next: e,
@@ -22023,7 +22037,7 @@ var xv = class extends m_ {
 					value: void 0
 				};
 				let e = await this._next();
-				return e.hasNext ? (this._next = h_([this._next, e.nextLink]), {
+				return e.hasNext ? (this._next = v_([this._next, e.nextLink]), {
 					done: !1,
 					value: e.value
 				}) : (this._next = null, {
@@ -22034,54 +22048,54 @@ var xv = class extends m_ {
 		};
 	}
 	async add(e = {}) {
-		return $(this, l_(e));
+		return $(this, f_(e));
 	}
 };
-xv = Hg([B_("items")], xv);
-var Sv = d_(xv), Cv = d_(class extends g_ {
+wv = Gg([U_("items")], wv);
+var Tv = m_(wv), Ev = m_(class extends y_ {
 	constructor() {
-		super(...arguments), this.delete = y_();
+		super(...arguments), this.delete = S_();
 	}
 	get effectiveBasePermissions() {
-		return p_(this, "EffectiveBasePermissions");
+		return g_(this, "EffectiveBasePermissions");
 	}
 	get effectiveBasePermissionsForUI() {
-		return p_(this, "EffectiveBasePermissionsForUI");
+		return g_(this, "EffectiveBasePermissionsForUI");
 	}
 	get fieldValuesAsHTML() {
-		return __(this, "FieldValuesAsHTML");
+		return b_(this, "FieldValuesAsHTML");
 	}
 	get fieldValuesAsText() {
-		return __(this, "FieldValuesAsText");
+		return b_(this, "FieldValuesAsText");
 	}
 	get fieldValuesForEdit() {
-		return __(this, "FieldValuesForEdit");
+		return b_(this, "FieldValuesForEdit");
 	}
 	get versions() {
-		return Tv(this);
+		return Ov(this);
 	}
 	get list() {
-		return this.getParent(vv, "", this.parentUrl.substring(0, this.parentUrl.lastIndexOf("/")));
+		return this.getParent(xv, "", this.parentUrl.substring(0, this.parentUrl.lastIndexOf("/")));
 	}
 	async update(e, t = "*") {
-		let n = l_(e, u_({
+		let n = f_(e, p_({
 			"IF-Match": t,
 			"X-HTTP-Method": "MERGE"
 		}));
-		return $(Cv(this).using(Dv()), n);
+		return $(Ev(this).using(Av()), n);
 	}
 	recycle() {
-		return $(Cv(this, "recycle"));
+		return $(Ev(this, "recycle"));
 	}
 	async deleteWithParams(e) {
-		return $(Cv(this, "DeleteWithParameters"), l_({ parameters: e }));
+		return $(Ev(this, "DeleteWithParameters"), f_({ parameters: e }));
 	}
 	async getWopiFrameUrl(e = 0) {
-		let t = Cv(this, "getWOPIFrameUrl(@action)");
+		let t = Ev(this, "getWOPIFrameUrl(@action)");
 		return t.query.set("@action", e), $(t);
 	}
 	validateUpdateListItem(e, t = !1) {
-		return $(Cv(this, "validateupdatelistitem"), l_({
+		return $(Ev(this, "validateupdatelistitem"), f_({
 			formValues: e,
 			bNewDocumentUpdate: t
 		}));
@@ -22106,7 +22120,7 @@ var Sv = d_(xv), Cv = d_(class extends g_ {
 		};
 	}
 	async setImageField(e, t, n) {
-		let r = await this.getParentInfos(), i = K_(this.toUrl()), a = p_([this, i], "/_api/web/UploadImage");
+		let r = await this.getParentInfos(), i = Y_(this.toUrl()), a = g_([this, i], "/_api/web/UploadImage");
 		a.concat("(listTitle=@a1,imageName=@a2,listId=@a3,itemId=@a4)"), a.query.set("@a1", `'${r.ParentList.Title}'`), a.query.set("@a2", `'${t}'`), a.query.set("@a3", `'${r.ParentList.Id}'`), a.query.set("@a4", r.Item.Id);
 		let o = await $(a, { body: n }), s = {
 			type: "thumbnail",
@@ -22122,43 +22136,31 @@ var Sv = d_(xv), Cv = d_(class extends g_ {
 			FieldValue: JSON.stringify(s)
 		}]);
 	}
-}), wv = class extends m_ {
+}), Dv = class extends __ {
 	getById(e) {
-		return Ev(this).concat(`(${e})`);
+		return kv(this).concat(`(${e})`);
 	}
 };
-wv = Hg([B_("versions")], wv);
-var Tv = d_(wv), Ev = d_(class extends g_ {
+Dv = Gg([U_("versions")], Dv);
+var Ov = m_(Dv), kv = m_(class extends y_ {
 	constructor() {
-		super(...arguments), this.delete = y_();
+		super(...arguments), this.delete = S_();
 	}
 });
-function Dv() {
-	return r_(async (e) => ({ etag: e.headers.get("etag") }));
+function Av() {
+	return o_(async (e) => ({ etag: e.headers.get("etag") }));
 }
 //#endregion
 //#region node_modules/@pnp/sp/items/list.js
-c_(_v, "items", Sv);
+d_(bv, "items", Tv);
 //#endregion
 //#region src/lib/sharepointClient.js
-async function Ov({ spUrl: e, listTitle: t, payload: n }) {
-	return await H_().using(mv({ baseUrl: e })).web.lists.getByTitle(t).items.add(n);
+async function jv({ spUrl: e, listTitle: t, payload: n }) {
+	return await G_().using(_v({ baseUrl: e })).web.lists.getByTitle(t).items.add(n);
 }
 //#endregion
-//#region src/lib/config.js
-var kv = "DemoRequests", Av = {
-	title: "Title",
-	requesterEmail: "RequesterEmail",
-	department: "Department",
-	dueDate: "DueDate",
-	details: "Details"
-}, jv = [
-	"HR",
-	"Finance",
-	"IT",
-	"Operations",
-	"Other"
-], Mv = Lr({
+//#region src/lib/SharePointFormWidget.jsx
+var Mv = Lr({
 	wrapper: {
 		width: "100%",
 		maxWidth: "740px",
@@ -22192,7 +22194,7 @@ var kv = "DemoRequests", Av = {
 		marginTop: "8px"
 	}
 });
-function Nv({ spUrl: e = "", listTitle: t = kv }) {
+function Nv({ spUrl: e = "", listTitle: t = mg }) {
 	let n = Mv(), [r, i] = (0, j.useState)(e), [a, o] = (0, j.useState)(""), [s, c] = (0, j.useState)(""), [l, u] = (0, j.useState)(""), [d, f] = (0, j.useState)(""), [p, m] = (0, j.useState)(""), [h, g] = (0, j.useState)(!1), [_, v] = (0, j.useState)({
 		type: "idle",
 		message: ""
@@ -22210,15 +22212,15 @@ function Nv({ spUrl: e = "", listTitle: t = kv }) {
 			message: ""
 		});
 		try {
-			let e = await Ov({
+			let e = await jv({
 				spUrl: r,
 				listTitle: t,
 				payload: {
-					[Av.title]: a,
-					[Av.requesterEmail]: s,
-					[Av.department]: l,
-					[Av.dueDate]: d,
-					[Av.details]: p
+					[hg.title]: a,
+					[hg.requesterEmail]: s,
+					[hg.department]: l,
+					[hg.dueDate]: d,
+					[hg.details]: p
 				}
 			});
 			v({
@@ -22280,7 +22282,7 @@ function Nv({ spUrl: e = "", listTitle: t = kv }) {
 							selectedOptions: l ? [l] : [],
 							value: l,
 							onOptionSelect: (e, t) => u(t.optionValue || ""),
-							children: jv.map((e) => /* @__PURE__ */ (0, R.jsx)(um, {
+							children: gg.map((e) => /* @__PURE__ */ (0, R.jsx)(um, {
 								value: e,
 								children: e
 							}, e))
@@ -22349,11 +22351,7 @@ function Nv({ spUrl: e = "", listTitle: t = kv }) {
 					_.type === "error" ? /* @__PURE__ */ (0, R.jsx)(ag, {
 						intent: "error",
 						children: /* @__PURE__ */ (0, R.jsx)(fg, { children: _.message })
-					}) : null,
-					/* @__PURE__ */ (0, R.jsx)(ih, {
-						className: n.helper,
-						children: "Note: the app registration must have appropriate delegated SharePoint permissions (for example AllSites.Manage) with admin consent granted."
-					})
+					}) : null
 				]
 			})]
 		})
